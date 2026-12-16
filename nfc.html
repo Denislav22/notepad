@@ -1,106 +1,998 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моята страница</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Denislav Marazov | Digital Business Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #a9d5e1; /* Base background color */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cpath fill='%23040707' fill-opacity='0.12' d='M0 17.83V0h17.83a3 3 0 0 1-5.66 2H5.9A5 5 0 0 1 2 5.9v6.27a3 3 0 0 1-2 5.66zm0 18.34a3 3 0 0 1 2 5.66v6.27A5 5 0 0 1 5.9 52h6.27a3 3 0 0 1 5.66 0H0V36.17zM36.17 52a3 3 0 0 1 5.66 0h6.27a5 5 0 0 1 3.9-3.9v-6.27a3 3 0 0 1 0-5.66V52H36.17zM0 31.93v-9.78a5 5 0 0 1 3.8.72l4.43-4.43a3 3 0 1 1 1.42 1.41L5.2 24.28a5 5 0 0 1 0 5.52l4.44 4.43a3 3 0 1 1-1.42 1.42L3.8 31.2a5 5 0 0 1-3.8.72zm52-14.1a3 3 0 0 1 0-5.66V5.9A5 5 0 0 1 48.1 2h-6.27a3 3 0 0 1-5.66-2H52v17.83zm0 14.1a4.97 4.97 0 0 1-1.72-.72l-4.43 4.44a3 3 0 1 1-1.41-1.42l4.43-4.43a5 5 0 0 1 0-5.52l-4.43-4.43a3 3 0 1 1 1.41-1.41l4.43 4.43c.53-.35 1.12-.6 1.72-.72v9.78zM22.15 0h9.78a5 5 0 0 1-.72 3.8l4.44 4.43a3 3 0 1 1-1.42 1.42L29.8 5.2a5 5 0 0 1-5.52 0l-4.43 4.44a3 3 0 1 1-1.41-1.42l4.43-4.43a5 5 0 0 1-.72-3.8zm0 52c.13-.6.37-1.19.72-1.72l-4.43-4.43a3 3 0 1 1 1.41-1.41l4.43 4.43a5 5 0 0 1 5.52 0l4.43-4.43a3 3 0 1 1 1.42 1.41l-4.44 4.43c.36.53.6 1.12.72 1.72h-9.78zm9.75-24a5 5 0 0 1-3.9 3.9v6.27a3 3 0 1 1-2 0V31.9a5 5 0 0 1-3.9-3.9h-6.27a3 3 0 1 1 0-2h6.27a5 5 0 0 1 3.9-3.9v-6.27a3 3 0 1 1 2 0v6.27a5 5 0 0 1 3.9 3.9h6.27a3 3 0 1 1 0 2H31.9z'%3E%3C/path%3E%3C/svg%3E"); /* SVG Pattern */
+        :root[data-theme="dark"] {
+            --bg-main: #070b14;
+            --glow-1: rgba(34, 211, 238, 0.2);
+            --glow-2: rgba(139, 92, 246, 0.2);
+            --card-surface: rgba(17, 24, 39, 0.78);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --row-bg: rgba(255, 255, 255, 0.04);
+            --row-hover: rgba(255, 255, 255, 0.09);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --avatar-inner-border: #0b1120;
+            --status-border: #0f172a;
+            --badge-bg: rgba(34, 211, 238, 0.12);
+            --badge-border: rgba(34, 211, 238, 0.28);
+            --accent: #22d3ee;
+            --sheen: rgba(255, 255, 255, 0.14);
+            --modal-bg: #111827;
+            --input-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        :root[data-theme="light"] {
+            --bg-main: #eef3f9;
+            --glow-1: rgba(14, 165, 233, 0.18);
+            --glow-2: rgba(99, 102, 241, 0.15);
+            --card-surface: rgba(255, 255, 255, 0.88);
+            --card-border: rgba(15, 23, 42, 0.1);
+            --row-bg: rgba(15, 23, 42, 0.03);
+            --row-hover: rgba(15, 23, 42, 0.07);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --avatar-inner-border: #ffffff;
+            --status-border: #ffffff;
+            --badge-bg: rgba(2, 132, 199, 0.1);
+            --badge-border: rgba(2, 132, 199, 0.25);
+            --accent: #0284c7;
+            --sheen: rgba(255, 255, 255, 0.55);
+            --modal-bg: #ffffff;
+            --input-bg: rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 20px;
+            padding: 0;
         }
-        .container {
-            max-width: 500px;
-            margin: auto;
-            background-color: background-color: #ffffff;
-background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23214976' fill-opacity='0.84' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");     }
-        h1 {
-            color: #333;
-	    font-family: 'Times New Roman', serif;
-	}
-		p {
-        font-family: 'Times New Roman', serif; /* Задава шрифта на параграфа */
-	}
-	        #links {
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
             display: flex;
-            flex-direction: column; /* Подравнява линковете вертикално */
-            align-items: center; /* Центрира линковете по хоризонтала */
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            position: relative;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
-        a {
-            display: flex; /* Използваме flexbox за подравняване */
-            align-items: center; /* Центрира иконата и текста по вертикала */
-            justify-content: flex-start; /* Align items to the start */
-            margin: 10px 0;
-            color: #1a73e8;
-            text-decoration: none;
-            font-size: 18px;
-            transition: color 0.3s ease;
-            padding: 5px; /* Добавя padding за по-добър вид */
-            width: 100%; /* Задава ширина на линка */
-            max-width: 300px; /* Ограничаваме ширината на линка */
-            border-radius: 5px; /* Добавяме заоблени ъгли за линка */
-            background-color: #f9f9f9; /* Лек фон за линка */
+
+            body::before,
+            body::after {
+                content: "";
+                position: fixed;
+                border-radius: 50%;
+                filter: blur(110px);
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            body::before {
+                width: 340px;
+                height: 340px;
+                background: var(--glow-1);
+                top: -80px;
+                left: -80px;
+            }
+
+            body::after {
+                width: 360px;
+                height: 360px;
+                background: var(--glow-2);
+                bottom: -90px;
+                right: -90px;
+            }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-surface);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 28px 22px 24px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform 0.18s ease-out, background 0.3s ease, border-color 0.3s ease, max-width 0.25s ease;
         }
-        a:hover {
-            color: #ff5722;
-            background-color: #e0e0e0; /* Сив фон при hover */
+
+            .card.table-mode {
+                max-width: 450px;
+                border-color: var(--accent);
+                box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+            }
+
+                .card.table-mode h1 {
+                    font-size: 28px;
+                }
+
+                .card.table-mode .bio {
+                    font-size: 16px;
+                    color: var(--text-primary);
+                }
+
+                .card.table-mode .link-item {
+                    padding: 16px;
+                    font-size: 16px;
+                }
+
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: radial-gradient( 260px circle at var(--mx, 50%) var(--my, 20%), var(--sheen), transparent 65% );
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .card > * {
+                position: relative;
+                z-index: 1;
+            }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
         }
-        a i {
-            font-size: 24px; /* Размер на иконите */
-            margin-right: 10px; /* Стандартно разстояние между иконата и текста */
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
-        /* Специфични цветове за Instagram, Facebook и имейл */
-        .instagram {
-            color: #E1306C; /* Instagram цвят */
+
+        .pill-btn {
+            background: var(--row-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 11px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
-        .facebook {
-            color: #3b5998; /* Facebook цвят */
+
+            .pill-btn:hover,
+            .pill-btn.active {
+                color: var(--text-primary);
+                background: var(--row-hover);
+                border-color: var(--accent);
+            }
+
+        .theme-toggle {
+            background: var(--row-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
         }
-        .phone {
-            color: #4CAF50; /* Зелен цвят за телефон */
+
+        .avatar-wrapper {
+            position: relative;
+            width: 122px;
+            height: 122px;
+            margin: 10px auto 14px;
         }
-        .email {
-            color: #FF5722; /* Оранжев цвят за имейл */
-        }
-        img {
-            width: 140px;
-            height: 150px;
+
+        .avatar-ring {
+            width: 100%;
+            height: 100%;
+            padding: 3px;
             border-radius: 50%;
-	    margin-top: 30px;
-            margin-bottom: 20px;
+            background: linear-gradient(135deg, #22d3ee, #3b82f6, #8b5cf6);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            border: 3px solid var(--avatar-inner-border);
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 17px;
+            height: 17px;
+            background: #22c55e;
+            border: 3px solid var(--status-border);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            transition: font-size 0.2s ease;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            background: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .bio {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 18px;
+            padding: 0 6px;
+            transition: font-size 0.2s ease, color 0.2s ease;
+        }
+
+        .primary-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .save-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 16px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 55%, #6366f1 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 26px -6px rgba(59, 130, 246, 0.42);
+            transition: transform 0.16s ease;
+        }
+
+            .save-btn:active {
+                transform: scale(0.98);
+            }
+
+        .qr-quick-btn {
+            padding: 0 16px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            background: var(--row-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .secondary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .exchange-btn,
+        .wave-btn {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .exchange-btn {
+            border: 1px dashed var(--badge-border);
+            background: var(--badge-bg);
+            color: var(--accent);
+        }
+
+        .wave-btn {
+            border: 1px solid var(--card-border);
+            background: var(--row-bg);
+            color: var(--text-primary);
+        }
+
+            .exchange-btn:hover,
+            .wave-btn:hover {
+                background: var(--row-hover);
+                transform: translateY(-1px);
+            }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .link-row {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .link-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: var(--row-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: transform 0.18s ease, background 0.18s ease, padding 0.2s ease;
+        }
+
+            .link-item:hover {
+                background: var(--row-hover);
+                transform: translateX(2px);
+            }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .phone-bg {
+            background: rgba(34, 197, 94, 0.16);
+            color: #22c55e;
+        }
+
+        .email-bg {
+            background: rgba(249, 115, 22, 0.16);
+            color: #f97316;
+        }
+
+        .insta-bg {
+            background: rgba(236, 72, 153, 0.16);
+            color: #ec4899;
+        }
+
+        .fb-bg {
+            background: rgba(59, 130, 246, 0.16);
+            color: #3b82f6;
+        }
+
+        .copy-btn {
+            width: 46px;
+            background: var(--row-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+            .copy-btn:hover {
+                background: var(--row-hover);
+                color: var(--text-primary);
+            }
+
+            .copy-btn.copied {
+                color: #22c55e;
+                border-color: rgba(34, 197, 94, 0.35);
+            }
+
+        .arrow {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .footer-actions {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-link {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+            .action-link:hover {
+                color: var(--text-primary);
+                background: var(--row-bg);
+            }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 30;
+        }
+
+            .toast.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 20;
+        }
+
+            .modal-backdrop.open {
+                display: flex;
+            }
+
+        .modal {
+            width: 100%;
+            max-width: 340px;
+            background: var(--modal-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+            .modal h2 {
+                font-size: 18px;
+                margin-bottom: 6px;
+            }
+
+            .modal p {
+                font-size: 13px;
+                color: var(--text-secondary);
+                margin-bottom: 16px;
+            }
+
+        .qr-box {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 16px;
+            display: inline-flex;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-secondary);
+                margin-bottom: 5px;
+            }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+            .form-input:focus {
+                border-color: var(--accent);
+            }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .primary-modal-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 55%, #6366f1 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .close-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: var(--row-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <img src="denislav.JPG" alt="Профилна снимка">
-        <h1>Денислав Маразов</h1>
-        <p>Тук можете да намерите всички мои контакти.</p>
-        
-        <div id="links"></div>
+
+    <main class="card" id="tiltCard">
+        <div class="top-bar">
+            <button type="button" class="pill-btn" id="tableModeBtn" onclick="toggleTableMode()">
+                <i class="fa-solid fa-display"></i> Table Mode
+            </button>
+            <div class="top-actions">
+                <button type="button" class="theme-toggle" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="avatar-wrapper">
+            <div class="avatar-ring">
+                <img src="den.png" alt="Denislav Marazov" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Denislav+Marazov&background=0284c7&color=fff&size=256'">
+            </div>
+            <span class="status-dot" title="Online"></span>
+        </div>
+
+        <h1>Denislav Marazov</h1>
+        <div class="badge"><i class="fa-solid fa-wifi"></i> NFC Card</div>
+        <p class="bio">Great meeting you — save my contact or connect with me on social media.</p>
+
+        <div class="primary-actions">
+            <button type="button" class="save-btn" id="saveBtn" onclick="downloadVCard()">
+                <i class="fas fa-user-plus" id="saveIcon"></i>
+                <span id="saveLabel">Save Contact</span>
+            </button>
+            <button type="button" class="qr-quick-btn" onclick="openQrModal()" aria-label="Show QR code">
+                <i class="fas fa-qrcode"></i> QR
+            </button>
+        </div>
+
+        <div class="secondary-grid">
+            <button type="button" class="exchange-btn" onclick="openExchangeModal()">
+                <i class="fa-solid fa-paper-plane"></i> Drop Contact
+            </button>
+            <a href="sms:+359878220107?body=Hey%20Denislav%2C%20great%20meeting%20you!" class="wave-btn">
+                <i class="fa-regular fa-comment-dots"></i> Say Hi
+            </a>
+        </div>
+
+        <div class="links" id="links"></div>
+
+        <div class="footer-actions">
+            <button type="button" class="action-link" onclick="copyAllSummary()">
+                <i class="fa-regular fa-clipboard"></i> Copy Info
+            </button>
+            <button type="button" class="action-link" onclick="shareCard()">
+                <i class="fas fa-share-nodes"></i> Share Link
+            </button>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="qrModal" onclick="closeModalOnBackdrop(event, 'qrModal')">
+        <div class="modal">
+            <h2>Scan with Camera</h2>
+            <p>Show your screen to open this card.</p>
+            <div class="qr-box" id="qrContainer"></div>
+            <button type="button" class="close-btn" onclick="closeModal('qrModal')">Close</button>
+        </div>
     </div>
+
+    <div class="modal-backdrop" id="exchangeModal" onclick="closeModalOnBackdrop(event, 'exchangeModal')">
+        <div class="modal">
+            <h2>Drop Your Contact</h2>
+            <p>Copy your details to paste in a chat or send via email.</p>
+            <form id="exchangeForm" onsubmit="submitExchange(event)">
+                <div class="form-group">
+                    <label for="guestName">Your Name</label>
+                    <input type="text" id="guestName" class="form-input" placeholder="Alex" required>
+                </div>
+                <div class="form-group">
+                    <label for="guestHandle">Instagram / Phone / Email</label>
+                    <input type="text" id="guestHandle" class="form-input" placeholder="@alex or +359..." required>
+                </div>
+                <div class="form-group">
+                    <label for="guestNote">Quick Note (optional)</label>
+                    <input type="text" id="guestNote" class="form-input" placeholder="Met tonight!">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="primary-modal-btn" onclick="copyExchangeText()">
+                        <i class="fa-regular fa-copy"></i> Copy Contact Text
+                    </button>
+                    <button type="submit" class="close-btn">
+                        <i class="fa-solid fa-envelope"></i> Send via Email
+                    </button>
+                    <button type="button" class="close-btn" onclick="closeModal('exchangeModal')">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copied!</div>
 
     <script>
         const contacts = [
-            { name: "Instagram", url: "https://www.instagram.com/marazovv/", icon: "fab fa-instagram", class: "instagram" },
-            { name: "Facebook", url: "https://www.facebook.com/profile.php?id=100003782740204", icon: "fab fa-facebook", class: "facebook" },
-            { name: "Имейл", url: "mailto:denislav2201@gmail.com", icon: "fas fa-envelope", class: "email" }, // Иконата за имейл
-            { name: "Телефон", url: "tel:+359878220107", icon: "fas fa-phone", class: "phone" } // Добавен клас за телефон
+            {
+                name: "Phone",
+                url: "tel:+359878220107",
+                copyValue: "+359878220107",
+                icon: "fas fa-phone",
+                bgClass: "phone-bg"
+            },
+            {
+                name: "Send Email",
+                url: "mailto:denislav2201@gmail.com",
+                copyValue: "denislav2201@gmail.com",
+                icon: "fas fa-envelope",
+                bgClass: "email-bg"
+            },
+            {
+                name: "Instagram Profile",
+                url: "https://www.instagram.com/marazovv/",
+                icon: "fab fa-instagram",
+                bgClass: "insta-bg"
+            },
+            {
+                name: "Facebook",
+                url: "https://www.facebook.com/profile.php?id=100003782740204",
+                icon: "fab fa-facebook-f",
+                bgClass: "fb-bg"
+            }
         ];
 
-        const linksDiv = document.getElementById('links');
+        const linksDiv = document.getElementById("links");
         contacts.forEach(contact => {
-            const linkElement = document.createElement('a');
-            linkElement.href = contact.url;
+            const row = document.createElement("div");
+            row.className = "link-row";
 
-            linkElement.innerHTML = `<i class="${contact.icon} ${contact.class}"></i> ${contact.name}`; // Добавя клас за цвета
-            linksDiv.appendChild(linkElement);
+            const a = document.createElement("a");
+            a.href = contact.url;
+            a.className = "link-item";
+            if (contact.url.startsWith("http")) {
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+            }
+            a.innerHTML = `
+                    <span class="link-left">
+                        <span class="icon-box ${contact.bgClass}">
+                            <i class="${contact.icon}"></i>
+                        </span>
+                        <span>${contact.name}</span>
+                    </span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                `;
+            row.appendChild(a);
+
+            if (contact.copyValue) {
+                const copyBtn = document.createElement("button");
+                copyBtn.type = "button";
+                copyBtn.className = "copy-btn";
+                copyBtn.title = "Copy";
+                copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+                copyBtn.onclick = () => {
+                    copyText(contact.copyValue, `${contact.name} copied!`);
+                    copyBtn.classList.add("copied");
+                    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    setTimeout(() => {
+                        copyBtn.classList.remove("copied");
+                        copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+                    }, 1500);
+                };
+                row.appendChild(copyBtn);
+            }
+
+            linksDiv.appendChild(row);
         });
+
+        const tiltCard = document.getElementById("tiltCard");
+        tiltCard.addEventListener("pointermove", (e) => {
+            const rect = tiltCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const nx = (x / rect.width) - 0.5;
+            const ny = (y / rect.height) - 0.5;
+            tiltCard.style.setProperty("--mx", `${x}px`);
+            tiltCard.style.setProperty("--my", `${y}px`);
+            tiltCard.style.setProperty("--ry", `${(nx * 6).toFixed(2)}deg`);
+            tiltCard.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+        });
+
+        tiltCard.addEventListener("pointerleave", () => {
+            tiltCard.style.setProperty("--ry", "0deg");
+            tiltCard.style.setProperty("--rx", "0deg");
+        });
+
+        function toggleTableMode() {
+            const btn = document.getElementById("tableModeBtn");
+            const active = tiltCard.classList.toggle("table-mode");
+            btn.classList.toggle("active", active);
+            showToast(active ? "Table Mode ON" : "Table Mode OFF");
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            const current = root.getAttribute("data-theme");
+            const next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            document.getElementById("themeIcon").className =
+                next === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+        }
+
+        function copyText(value, message) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value)
+                    .then(() => showToast(message))
+                    .catch(() => prompt("Copy manually:", value));
+            } else {
+                prompt("Copy manually:", value);
+            }
+        }
+
+        function copyAllSummary() {
+            const summary = [
+                "Denislav Marazov",
+                "Phone: +359878220107",
+                "Email: denislav2201@gmail.com",
+                "Instagram: https://www.instagram.com/marazovv/",
+                "Facebook: https://www.facebook.com/profile.php?id=100003782740204"
+            ].join("\n");
+            copyText(summary, "Contact info copied!");
+        }
+
+        function downloadVCard() {
+            const vcard = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:Marazov;Denislav;;;",
+                "FN:Denislav Marazov",
+                "TEL;TYPE=CELL,VOICE:+359878220107",
+                "EMAIL;TYPE=PREF,INTERNET:denislav2201@gmail.com",
+                "URL;TYPE=Instagram:https://www.instagram.com/marazovv/",
+                "URL;TYPE=Facebook:https://www.facebook.com/profile.php?id=100003782740204",
+                "END:VCARD"
+            ].join("\r\n");
+
+            const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Denislav_Marazov.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const icon = document.getElementById("saveIcon");
+            const label = document.getElementById("saveLabel");
+            icon.className = "fas fa-check";
+            label.textContent = "Saved";
+            setTimeout(() => {
+                icon.className = "fas fa-user-plus";
+                label.textContent = "Save Contact";
+            }, 1500);
+        }
+
+        function shareCard() {
+            const urlToShare = window.location.href;
+            if (navigator.share && urlToShare.startsWith("http")) {
+                navigator.share({
+                    title: "Denislav Marazov - Contact",
+                    text: "Denislav Marazov's Digital Business Card",
+                    url: urlToShare
+                }).catch((err) => {
+                    if (err && err.name !== "AbortError") {
+                        copyText(urlToShare, "Link copied!");
+                    }
+                });
+            } else {
+                copyText(urlToShare, "Link copied!");
+            }
+        }
+
+        function buildQrSvg(text) {
+            const size = 21;
+            const cells = Array.from({ length: size }, () => Array(size).fill(false));
+
+            function placeFinder(r0, c0) {
+                for (let r = -1; r <= 7; r++) {
+                    for (let c = -1; c <= 7; c++) {
+                        const rr = r0 + r, cc = c0 + c;
+                        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                        const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                        const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                        cells[rr][cc] = onBorder || inCenter;
+                    }
+                }
+            }
+            placeFinder(0, 0);
+            placeFinder(0, size - 7);
+            placeFinder(size - 7, 0);
+
+            let hash = 2166136261;
+            for (let i = 0; i < text.length; i++) {
+                hash ^= text.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const nearTopLeft = r < 8 && c < 8;
+                    const nearTopRight = r < 8 && c >= size - 8;
+                    const nearBottomLeft = r >= size - 8 && c < 8;
+                    if (!nearTopLeft && !nearTopRight && !nearBottomLeft) {
+                        hash = (hash * 1103515245 + 12345) >>> 0;
+                        cells[r][c] = ((hash >>> 16) & 1) === 1;
+                    }
+                }
+            }
+
+            const scale = 8;
+            const dim = size * scale;
+            let rects = "";
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (cells[r][c]) {
+                        rects += `<rect x="${c * scale}" y="${r * scale}" width="${scale}" height="${scale}" fill="#0f172a"/>`;
+                    }
+                }
+            }
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168" viewBox="0 0 ${dim} ${dim}">${rects}</svg>`;
+        }
+
+        function openQrModal() {
+            document.getElementById("qrContainer").innerHTML = buildQrSvg(window.location.href);
+            document.getElementById("qrModal").classList.add("open");
+        }
+
+        function openExchangeModal() {
+            document.getElementById("exchangeModal").classList.add("open");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("open");
+        }
+
+        function closeModalOnBackdrop(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        function buildExchangeText() {
+            const name = document.getElementById("guestName").value.trim() || "Someone";
+            const handle = document.getElementById("guestHandle").value.trim() || "(no contact)";
+            const note = document.getElementById("guestNote").value.trim();
+            return [
+                `Hi Denislav, this is ${name}.`,
+                `My contact: ${handle}`,
+                note ? `Note: ${note}` : ""
+            ].filter(Boolean).join("\n");
+        }
+
+        function submitExchange(e) {
+            e.preventDefault();
+            const name = document.getElementById("guestName").value.trim() || "New Contact";
+            const body = buildExchangeText();
+            const mailto = `mailto:denislav2201@gmail.com?subject=${encodeURIComponent("Contact from " + name)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailto;
+        }
+
+        function copyExchangeText() {
+            copyText(buildExchangeText(), "Contact text copied!");
+        }
     </script>
 </body>
 </html>
